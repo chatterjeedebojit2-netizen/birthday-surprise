@@ -18,13 +18,13 @@ body {
 }
 
 .card {
-  background: rgba(255,255,255,0.95);
-  padding: 25px;
-  border-radius: 22px;
+  background: rgba(255,255,255,0.96);
+  padding: 26px;
+  border-radius: 24px;
   text-align: center;
   width: 90%;
   max-width: 360px;
-  box-shadow: 0 25px 45px rgba(0,0,0,0.2);
+  box-shadow: 0 25px 45px rgba(0,0,0,0.25);
   z-index: 2;
 }
 
@@ -41,7 +41,7 @@ p {
 
 .cake {
   font-size: 90px;
-  margin: 20px 0;
+  margin: 18px 0;
   cursor: pointer;
 }
 
@@ -54,22 +54,33 @@ p {
   to { opacity: 0.6; }
 }
 
-.balloon {
+.message {
+  margin-top: 14px;
+  font-size: 15px;
+  color: #444;
+  min-height: 80px;
+}
+
+.signature {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #888;
+  opacity: 0;
+  transition: opacity 2s;
+}
+
+.balloon, .heart {
   position: absolute;
   bottom: -100px;
-  font-size: 30px;
   animation: floatUp linear infinite;
 }
+
+.balloon { font-size: 30px; }
+.heart { font-size: 20px; }
 
 @keyframes floatUp {
   from { transform: translateY(0); }
   to { transform: translateY(-120vh); }
-}
-
-.heart {
-  position: absolute;
-  font-size: 20px;
-  animation: floatUp 8s linear infinite;
 }
 </style>
 </head>
@@ -78,14 +89,42 @@ p {
 
 <div class="card">
   <h1>🎂 Happy Birthday,<br>Dear Rupa 💖</h1>
-  <p>May your day be filled with love, warmth & smiles ✨</p>
+  <p>Today is about celebrating you ✨</p>
+
   <div class="cake" onclick="blowCandle()">🎂<span id="flame" class="candle">🕯️</span></div>
   <p style="font-size:14px;color:#888;">Tap the cake to blow the candle 💨</p>
+
+  <div id="msg" class="message"></div>
+  <div id="sign" class="signature">— Someone who genuinely admires you 💕</div>
 </div>
 
 <script>
+let messageShown = false;
+const text =
+"Some people make days brighter just by being themselves. " +
+"You’re one of those people. " +
+"I hope this year gives you moments that make you smile without trying.";
+
 function blowCandle() {
+  if (messageShown) return;
+  messageShown = true;
+
   document.getElementById("flame").innerText = "💨";
+  setTimeout(typeMessage, 700);
+}
+
+function typeMessage() {
+  let i = 0;
+  const msgEl = document.getElementById("msg");
+
+  const typing = setInterval(() => {
+    msgEl.innerHTML += text.charAt(i);
+    i++;
+    if (i >= text.length) {
+      clearInterval(typing);
+      document.getElementById("sign").style.opacity = 1;
+    }
+  }, 40);
 }
 
 function createBalloon() {
@@ -93,9 +132,9 @@ function createBalloon() {
   b.className = "balloon";
   b.innerText = "🎈";
   b.style.left = Math.random() * 100 + "vw";
-  b.style.animationDuration = (6 + Math.random()*4) + "s";
+  b.style.animationDuration = (7 + Math.random()*4) + "s";
   document.body.appendChild(b);
-  setTimeout(() => b.remove(), 10000);
+  setTimeout(() => b.remove(), 11000);
 }
 
 function createHeart() {
@@ -103,13 +142,13 @@ function createHeart() {
   h.className = "heart";
   h.innerText = "💖";
   h.style.left = Math.random() * 100 + "vw";
-  h.style.animationDuration = (7 + Math.random()*4) + "s";
+  h.style.animationDuration = (8 + Math.random()*4) + "s";
   document.body.appendChild(h);
   setTimeout(() => h.remove(), 12000);
 }
 
-setInterval(createBalloon, 1200);
-setInterval(createHeart, 1800);
+setInterval(createBalloon, 1500);
+setInterval(createHeart, 2200);
 </script>
 
 </body>
